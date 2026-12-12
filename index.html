@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>真命天男天女｜擇偶條件快測</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F4F9;--card:#FFFFFF;--ink:#1D2140;--sub:#6B6F8A;--line:#E1E3EE;--rose:#E2516F;--rose-soft:#FCE8ED;--teal:#1F8A84;--teal-soft:#E2F3F1}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:480px;margin:0 auto;min-height:100vh;padding:20px 16px 32px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:28px;font-weight:900;line-height:1.25;margin:0}
+h2{font-size:20px;font-weight:700;margin:0}
+p{margin:0;line-height:1.7}
+.sub{color:var(--sub);font-size:14px}
+.brand{font-size:13px;font-weight:700;color:var(--rose);letter-spacing:.08em}
+.panel{background:var(--card);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 2px rgba(29,33,64,.06)}
+.facts{display:flex;gap:8px;flex-wrap:wrap}
+.fact{background:var(--bg);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--sub)}
+label.q{font-weight:700;font-size:15px}
+input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+input[type=text]:focus{outline:none;border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:14px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn{font:inherit;font-size:17px;font-weight:700;padding:15px;border-radius:14px;border:0;cursor:pointer;width:100%}
+.btn.main{background:var(--ink);color:#fff}
+.btn.main:disabled{opacity:.35;cursor:default}
+.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.consent{font-size:12.5px;color:var(--sub);line-height:1.6}
+.hint{font-size:12.5px;color:var(--sub)}
+/* quiz */
+.top{display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--rose);width:0;transition:width .25s}
+.count{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
+.back{font:inherit;font-size:13px;color:var(--sub);background:none;border:0;padding:4px 0;cursor:pointer}
+.person{background:var(--card);border-radius:22px;padding:24px 22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 8px 24px rgba(29,33,64,.08);transition:transform .18s,opacity .18s}
+.person.out-l{transform:translateX(-40px) rotate(-3deg);opacity:0}
+.person.out-r{transform:translateX(40px) rotate(3deg);opacity:0}
+.who{display:flex;align-items:center;gap:12px}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--rose-soft);color:var(--rose);display:grid;place-items:center;font-weight:900;font-size:18px}
+.who b{font-size:18px}
+.traits{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.traits li{font-size:18px;line-height:1.5;padding:12px 14px;border-radius:12px;background:var(--bg)}
+.traits li.bad{background:var(--rose-soft);color:var(--rose);font-weight:700}
+.ask{text-align:center;font-weight:700;font-size:17px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choices .btn{font-size:18px;padding:18px}
+.no{background:var(--card);color:var(--ink);border:1.5px solid var(--line)!important}
+.yes{background:var(--rose);color:#fff}
+.keys{text-align:center;font-size:12px;color:var(--sub)}
+/* result */
+.rank{display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:7.5em 1fr 3em;align-items:center;gap:10px;font-size:14px}
+.row .track{height:12px;background:var(--bg);border-radius:6px;overflow:hidden}
+.row .track i{display:block;height:100%;border-radius:6px;background:var(--ink)}
+.row.top3 .track i{background:var(--rose)}
+.row .v{font-variant-numeric:tabular-nums;color:var(--sub);text-align:right;font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:6px 12px;border-radius:999px;font-size:14px;font-weight:700}
+.tag.r{background:var(--rose-soft);color:var(--rose)}
+.tag.t{background:var(--teal-soft);color:var(--teal)}
+.tag.g{background:var(--bg);color:var(--sub)}
+ul.notes{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px;line-height:1.65}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.scale .chip{text-align:center;padding:10px 0}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--sub)}
+textarea{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;min-height:70px;resize:vertical}
+.done{text-align:center;padding:40px 0}
+@media (prefers-reduced-motion:reduce){.person,.bar i{transition:none}}
+.choices2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choices3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opt{font:inherit;font-size:16px;font-weight:700;padding:14px 4px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.opt[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.opt.heart[aria-pressed=true]{background:var(--rose);border-color:var(--rose)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vs .person{padding:14px 12px;gap:10px}.vs .traits li{font-size:14px;padding:8px 10px}
+.ask{margin-top:2px}
+.sl{display:flex;flex-direction:column;gap:6px;background:var(--card);border-radius:16px;padding:14px 16px}
+.slh{display:flex;justify-content:space-between;align-items:baseline}.slh .q{font-weight:700;font-size:15px}
+.sv{font-size:22px;color:var(--rose);font-variant-numeric:tabular-nums;min-width:2.5em;text-align:right}
+input[type=range]{width:100%;height:32px;accent-color:var(--rose);margin:0}
+input[type=range].untouched{opacity:.45}
+.sl .ends span:nth-child(2):last-child{text-align:right}
+</style></head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+var T=[
+ {k:"外型吸引力",p:"外型是你的菜",n:"外型普通，不是你的菜"},
+ {k:"聊得來",p:"跟你很聊得來，懂你的梗",n:"聊天常常對不上頻率"},
+ {k:"情緒穩定",p:"情緒很穩定",n:"情緒起伏比較大"},
+ {k:"吵架能好好談",p:"吵架後會主動好好談",n:"吵架會冷戰一兩天"},
+ {k:"聯絡與陪伴",p:"聯絡、見面的頻率跟你剛好",n:"聯絡、見面的頻率跟你差很多"},
+ {k:"尊重隱私",p:"尊重你的隱私和私人空間",n:"會想看你手機、問你跟誰出去"},
+ {k:"生活自理",p:"自己的生活打理得很好",n:"生活常需要別人幫忙收拾"},
+ {k:"企圖心",p:"對未來有目標，一直在進步",n:"安於現狀，沒什麼往前的計畫"},
+ {k:"金錢觀",p:"花錢、存錢的習慣跟你很像",n:"花錢、存錢的習慣跟你差很多"},
+ {k:"生活習慣",p:"作息、整潔習慣跟你很像",n:"作息、整潔習慣跟你差很多"},
+ {k:"家庭界線",p:"家人關係好，不干涉你們",n:"家人很常干涉他的感情和決定"},
+ {k:"人生規劃一致",p:"對結婚、生小孩的想法跟你一致",n:"對結婚、生小孩的想法跟你不同"}
+];
+var CARDS=[[[9, 0], [8, 1], [11, 1], [3, 0]], [[0, 0], [6, 0], [7, 0], [10, 1]], [[5, 1], [2, 0], [9, 1], [1, 0]], [[1, 0], [4, 1], [6, 0], [9, 1]], [[11, 0], [0, 0], [9, 1], [3, 1]], [[2, 1], [7, 1], [4, 1], [8, 0]], [[10, 1], [5, 1], [9, 0], [6, 1]], [[3, 1], [11, 0], [9, 0], [7, 0]], [[3, 1], [5, 0], [4, 0], [8, 0]], [[5, 0], [0, 1], [11, 0], [8, 0]], [[4, 1], [6, 1], [1, 1], [7, 0]], [[10, 1], [0, 0], [9, 1], [7, 1]], [[2, 1], [7, 0], [0, 1], [11, 1]], [[2, 0], [7, 1], [5, 0], [0, 0]], [[10, 0], [1, 1], [3, 1], [11, 1]], [[5, 1], [9, 0], [4, 1], [0, 1]], [[3, 0], [9, 1], [5, 1], [1, 1]], [[9, 0], [10, 1], [3, 0], [6, 0]], [[2, 1], [8, 1], [10, 0], [6, 0]], [[11, 1], [10, 1], [9, 0], [8, 0]], [[2, 0], [6, 0], [11, 0], [8, 1]], [[8, 1], [5, 1], [2, 1], [11, 0]], [[8, 0], [7, 1], [0, 1], [1, 1]], [[4, 0], [2, 0], [6, 1], [11, 0]], [[2, 0], [4, 1], [0, 1], [5, 0]], [[1, 1], [3, 0], [7, 1], [6, 1]], [[1, 0], [7, 0], [3, 1], [6, 1]], [[4, 0], [2, 1], [7, 0], [10, 0]], [[10, 1], [5, 0], [0, 1], [4, 0]], [[3, 1], [6, 1], [10, 0], [1, 0]], [[10, 0], [2, 1], [3, 0], [8, 1]], [[7, 1], [8, 1], [5, 0], [4, 1]], [[9, 1], [0, 0], [11, 1], [1, 0]], [[10, 0], [4, 0], [11, 1], [1, 0]], [[0, 0], [6, 0], [8, 0], [1, 1]], [[3, 0], [5, 1], [4, 0], [2, 0]]];
+var TIPS=["見面前多看幾張生活照，減少照片和本人的落差","聊一件你最近很著迷的事，看他會不會接著問","留意他遇到小狀況（遲到、排隊、點錯餐）時的反應","問他：上一段感情吵架時，通常怎麼收尾？","先聊彼此舒服的聯絡頻率，例如每天傳不傳訊息、多久見一次","聊聊彼此對看手機、跟其他朋友單獨出去的看法","留意他怎麼安排自己的生活，例如訂位、交通、時間是否都處理好","問他：接下來一兩年，工作或生活上想做到什麼？","一起決定一次約會怎麼花錢，看彼此習慣差多少","聊聊平常幾點睡、假日怎麼過、家裡整不整齊","聽他怎麼講家人，看家人會不會介入他的決定","約到第三次左右，可以聊想不想結婚、生小孩"];
+var DEAL={"戴眼鏡":"平常都戴眼鏡","身高不在範圍":"身高不在你理想的範圍","學歷跟你有落差":"學歷跟你有不小的落差","收入跟你有落差":"收入跟你有不小的落差","抽菸":"會抽菸","常喝酒":"每週會喝好幾次酒","對方有過婚姻或有孩子":"有過一段婚姻，有一個孩子","遠距離":"住在別的縣市，要遠距離","宗教不同":"宗教信仰跟你不同","父母的婚姻狀況":""};
+var NC=CARDS.length;
+var S={nick:"",marry:"",picks:[],deal:[],pre:0,H:[],L:[],i:0,t0:0,t1:0,fit:0,post:0,buy:"",note:"",dt:{},proxy:"",ex:[],exTop:[],built:false};
+S.id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+var app=document.getElementById("app");
+function h(tag,attrs,kids){var e=document.createElement(tag);for(var k in (attrs||{})){if(k==="text")e.textContent=attrs[k];else if(k==="cls")e.className=attrs[k];else if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k]);}(kids||[]).forEach(function(c){if(c)e.appendChild(c)});return e}
+function chips(opts,sel,max,onchange){var box=h("div",{cls:"chips"});opts.forEach(function(o){var b=h("button",{cls:"chip",type:"button","aria-pressed":sel.indexOf(o)>=0?"true":"false",text:o,onclick:function(){var i=sel.indexOf(o);if(i>=0)sel.splice(i,1);else{if(max===1)sel.length=0;if(sel.length>=max)return;sel.push(o)}[].forEach.call(box.children,function(c){c.setAttribute("aria-pressed",sel.indexOf(c.textContent)>=0?"true":"false")});onchange&&onchange()}});box.appendChild(b)});return box}
+function scale(val,set,left,right){var box=h("div",{cls:"scale"});for(var i=1;i<=5;i++)(function(i){box.appendChild(h("button",{cls:"chip",type:"button","aria-pressed":val()===i?"true":"false",text:String(i),onclick:function(){set(i);[].forEach.call(box.children,function(c,j){c.setAttribute("aria-pressed",j+1===i?"true":"false")})}}))})(i);return h("div",{},[box,h("div",{cls:"ends"},[h("span",{text:left}),h("span",{text:right})])])}
+function intro(){app.innerHTML="";window.scrollTo(0,0);var nick=h("input",{type:"text",id:"nick",placeholder:"例如：小雯",maxlength:"20"});
+ var go=h("button",{cls:"btn main",type:"button",text:"開始",onclick:function(){S.nick=nick.value.trim()||"你";setup()}});
+ app.append(h("div",{cls:"brand",text:"真命天男天女｜AI 擇偶系統"}),h("h1",{text:"看 36 個人，\n找出你真正在意什麼"}),
+ h("p",{cls:"sub",text:"每張卡是一個你剛約會過的人，只寫 4 個特點。每位拉兩條：他讓你多心動、你會想跟他走到哪（0–100）。憑直覺拉就好。已婚或有伴也可以做，想像自己回到單身時會怎麼選。"}),
+ h("div",{cls:"facts"},[h("span",{cls:"fact",text:"約 5–6 分鐘"}),h("span",{cls:"fact",text:"36 張卡"}),h("span",{cls:"fact",text:"心動和長期分開看"}),h("span",{cls:"fact",text:"做完馬上看結果"})]),
+ h("div",{cls:"panel"},[h("label",{cls:"q",for:"nick",text:"怎麼稱呼你？"}),nick,go]),
+ h("p",{cls:"consent",text:"這是師大產業創新課程「真命天男天女」的產品原型測試。不會收集你的真實姓名；回答會去識別化後，用於課程報告與產品研究，不會提供給第三方。想刪除自己的資料，請告訴邀請你填答的人你用的暱稱。"}));
+ app.querySelector("h1").style.whiteSpace="pre-line"}
+function setup(){app.innerHTML="";window.scrollTo(0,0);var go=h("button",{cls:"btn main",type:"button",text:"開始看卡片",disabled:"",onclick:start});
+ function check(){go.disabled=!(S.marry&&S.picks.length&&S.pre)}
+ var marry=[];
+ app.append(h("div",{cls:"brand",text:"開始前 3 個小問題"}),
+ h("div",{cls:"panel"},[h("div",{cls:"q",text:"你想結婚嗎？"}),chips(["想","還不確定","不想"],marry,1,function(){S.marry=marry[0]||"";check()})]),
+ h("div",{cls:"panel"},[h("div",{cls:"q",text:"你覺得自己最在意什麼？"}),h("div",{cls:"hint",text:"最多選 3 個"}),chips(T.map(function(t){return t.k}),S.picks,3,check)]),
+ h("div",{cls:"panel"},[h("div",{cls:"q",text:"有沒有你比較難接受的條件？（可跳過）"}),h("div",{cls:"hint",text:"做完卡片後會出加碼題，驗證是不是真的難接受（最多 3 題）"}),chips(Object.keys(DEAL),S.deal,10)]),
+ h("div",{cls:"panel"},[h("div",{cls:"q",text:"你現在清楚自己想要什麼樣的伴侶嗎？"}),scale(function(){return S.pre},function(v){S.pre=v;check()},"完全不清楚","非常清楚")]),go)}
+function start(){if(S.marry==="還不確定"){T[11].p="對未來願意跟你一起慢慢想";T[11].n="對未來完全沒有想法"}else if(S.marry==="不想"){T[11].p="跟你一樣不急著結婚、生小孩";T[11].n="很想快點結婚、生小孩"}S.t0=Date.now();quiz()}
+function optRow(cls,labels,cur,onpick){var box=h("div",{cls:cls});labels.forEach(function(l,j){box.appendChild(h("button",{cls:"opt"+(l.indexOf("有感覺")>=0?" heart":""),type:"button","aria-pressed":cur===j?"true":"false",text:l,onclick:function(){[].forEach.call(box.children,function(c,k){c.setAttribute("aria-pressed",k===j?"true":"false")});onpick(j)}}))});return box}
+var SEQ=[];(function(){for(var i=0;i<36;i++){SEQ.push({c:i});if(i===19)SEQ.push({c:3,r:0});if(i===29)SEQ.push({c:14,r:1});}SEQ.push({c:25,r:2})})();
+var NS=SEQ.length;S.RH=[];S.RL=[];
+function total(){return NS+(S.built?S.ex.length+(S.deal.indexOf("父母的婚姻狀況")>=0?1:0):0)}
+function Lnorm(){return S.L.map(function(x){return (x||0)/100})}
+function buildExtra(){var top=analyse(Lnorm()).rows.slice(0,4);S.exTop=top.map(function(r){return r.k});
+ S.ex=S.deal.filter(function(d){return d!=="父母的婚姻狀況"}).slice(0,3).map(function(d){return{deal:d,lines:top.map(function(r){return T[r.i].p}),bad:DEAL[d]}});S.built=true}
+function topbar(){var fill=h("i");fill.style.width=(S.i/total()*100)+"%";
+ return h("div",{cls:"top"},[S.i?h("button",{cls:"back",type:"button",text:"← 上一位",onclick:function(){S.i--;if(S.i<NS){S.built=false}quiz()}}):h("span",{cls:"back",text:" "}),h("div",{cls:"bar"},[fill]),h("span",{cls:"count",text:(S.i+1)+" / "+total()})])}
+function slider(label,cur,ends,onset){var val=h("b",{cls:"sv",text:cur===undefined?"—":String(cur)});
+ var inp=h("input",{type:"range",min:"0",max:"100",step:"1",value:cur===undefined?"50":String(cur),cls:cur===undefined?"untouched":""});
+ function upd(){inp.className="";val.textContent=inp.value;onset(+inp.value)}
+ inp.addEventListener("input",upd);inp.addEventListener("change",upd);inp.addEventListener("pointerdown",function(){setTimeout(upd,0)});
+ var endRow=h("div",{cls:"ends"},ends.map(function(t){return h("span",{text:t})}));
+ return h("div",{cls:"sl"},[h("div",{cls:"slh"},[h("span",{cls:"q",text:label}),val]),inp,endRow])}
+function next(card,dir){if(card.dataset.done)return;card.dataset.done=1;card.classList.add(dir?"out-r":"out-l");setTimeout(function(){S.i++;if(S.i===NS){S.t1=Date.now();buildExtra()}if(S.i>=total())result();else quiz()},200)}
+function cardEl(num,lines,badLine){return h("div",{cls:"person"},[h("div",{cls:"who"},[h("div",{cls:"avatar",text:num}),h("b",{text:/^\d+$/.test(num)?"第 "+num+" 位":"加碼題 "+num.replace("★","")})]),h("ul",{cls:"traits"},lines.map(function(t){return h("li",{text:t})}).concat(badLine?[h("li",{cls:"bad",text:"但是："+badLine})]:[]))])}
+function quiz(){app.innerHTML="";window.scrollTo(0,0);
+ if(S.i===NS&&!S.built)buildExtra();
+ if(S.i<NS){var st=SEQ[S.i],c=CARDS[st.c],rep=st.r!==undefined;
+  var gH=function(){return rep?S.RH[st.r]:S.H[st.c]},gL=function(){return rep?S.RL[st.r]:S.L[st.c]};
+  var card=cardEl(String(S.i+1),c.map(function(x){return x[1]?T[x[0]].p:T[x[0]].n}));
+  var go=h("button",{cls:"btn main",type:"button",text:"下一位",onclick:function(){next(card,(gL()||0)>=50)}});
+  function chk(){go.disabled=!(gH()!==undefined&&gL()!==undefined)}
+  app.append(topbar(),card,
+   slider("先不管其他，他讓你心動嗎？",gH(),["完全沒感覺","超心動"],function(v){if(rep)S.RH[st.r]=v;else S.H[st.c]=v;chk()}),
+   slider("看完這些特點，你會想跟他走到哪？",gL(),["不想再約","想交往","想結婚"],function(v){if(rep)S.RL[st.r]=v;else S.L[st.c]=v;chk()}),go);
+  chk();return}
+ var k=S.i-NS;
+ if(k<S.ex.length){var ex=S.ex[k];
+  var card2=cardEl("★"+(k+1),ex.lines,ex.bad);
+  var go2=h("button",{cls:"btn main",type:"button",text:"下一位",onclick:function(){next(card2,S.dt[ex.deal]>=50)}});
+  function chk2(){go2.disabled=S.dt[ex.deal]===undefined}
+  app.append(topbar(),h("p",{cls:"hint",text:"他符合你在卡片中最在意的條件，但有一點是你說「比較難接受」的。"}),card2,
+   slider("你會想跟他走到哪？",S.dt[ex.deal],["不想再約","想交往","想結婚"],function(v){S.dt[ex.deal]=v;chk2()}),go2);chk2();
+  return}
+ var base=S.exTop.slice(0,3).map(function(kk){var r=T.filter(function(t){return t.k===kk})[0];return r.p});
+ function person(lbl,extra){return h("div",{cls:"person"},[h("div",{cls:"who"},[h("div",{cls:"avatar",text:lbl}),h("b",{text:lbl})]),h("ul",{cls:"traits"},base.map(function(t){return h("li",{text:t})}).concat([h("li",{cls:"bad",text:extra})]))])}
+ var wrap=h("div",{cls:"vs"},[person("A","父母離婚，但跟家人界線清楚，不干涉你們"),person("B","父母婚姻完整，但家人常干涉他的決定")]);
+ app.append(topbar(),h("p",{cls:"hint",text:"最後一題：兩個人其他條件都一樣，只差在家庭。"}),wrap,
+  h("div",{cls:"ask",text:"如果只能選一位繼續，你選？"}),optRow("choices2",["選 A","選 B"],S.proxy==="A"?0:(S.proxy==="B"?1:undefined),function(j){S.proxy=j?"B":"A";next(wrap,1)}))}
+function solve(A,b){var n=b.length,M=A.map(function(r,i){return r.concat([b[i]])});for(var c=0;c<n;c++){var p=c;for(var r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;var t=M[c];M[c]=M[p];M[p]=t;if(Math.abs(M[c][c])<1e-9)continue;for(var r2=0;r2<n;r2++){if(r2===c)continue;var f=M[r2][c]/M[c][c];for(var k=c;k<=n;k++)M[r2][k]-=f*M[c][k]}}return M.map(function(r,i){return Math.abs(r[i])<1e-9?0:r[n]/r[i]})}
+function analyse(Y){var n=T.length,A=[],b=[],i,j;for(i=0;i<=n;i++){A.push(new Array(n+1).fill(0));b.push(0)}
+ CARDS.forEach(function(c,ci){var x=new Array(n+1).fill(0);x[0]=1;c.forEach(function(e){x[e[0]+1]=e[1]?1:-1});var y=Y[ci]||0;for(i=0;i<=n;i++){b[i]+=x[i]*y;for(j=0;j<=n;j++)A[i][j]+=x[i]*x[j]}});
+ for(i=1;i<=n;i++)A[i][i]+=1;var beta=solve(A,b);
+ var r=T.map(function(t,i){var py=0,ny=0,pc=0,nc=0;CARDS.forEach(function(c,ci){c.forEach(function(x){if(x[0]!==i)return;if(x[1]){py+=Y[ci]||0;pc++}else{ny+=Y[ci]||0;nc++}})});var s=Math.max(-100,Math.min(100,Math.round(200*beta[i+1])));return{i:i,k:t.k,yp:py/pc,yn:ny/nc,s:s}});
+ return{rows:r.slice().sort(function(a,b){return b.s-a.s}),byI:r}}
+function sumv(a){return a.reduce(function(x,y){return x+(y||0)},0)}
+function payload(stage){var R=S.R||{};return{id:S.id,stage:stage,nick:S.nick,marry:S.marry,picks:S.picks.join("、"),deal:S.deal.join("、"),pre:S.pre,post:S.post,fit:S.fit,buy:S.buy,note:S.note,seconds:Math.round((S.t1-S.t0)/1000),nH:R.nH,nD:R.nD,nM:R.nM,topH:R.topH,topL:R.topL,gap:R.gap,dealTest:R.dealTest,proxy:R.proxy,ansH:S.H.join(","),ansL:S.L.join(","),rep:S.RH.concat(S.RL).join(","),cons:R.cons,qual:R.qual,scoresH:R.sH,scoresL:R.sL,keys:T.map(function(t){return t.k})}}
+var API="https://script.google.com/macros/s/AKfycbzDJvTXG5xK_rIcOgwEXi0-fqxkraAO0uoMdGc3KrNcTLwSKqsuyXp795JiSm1tq2JO/exec";
+function save(stage,ok,fail){if(window.google&&google.script&&google.script.run){google.script.run.withSuccessHandler(function(){ok&&ok()}).withFailureHandler(function(){fail&&fail()}).saveResponse(payload(stage))}else{fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload(stage))}).then(function(){ok&&ok()}).catch(function(){fail&&fail()})}}
+function bars(A){var rows=A.rows,maxP=Math.max(1,rows[0].s),box=h("div",{cls:"rank"});rows.forEach(function(r,idx){var i=h("i");i.style.width=(Math.max(0,r.s)/maxP*100)+"%";box.appendChild(h("div",{cls:"row"+(idx<3&&r.s>15?" top3":"")},[h("span",{text:r.k}),h("div",{cls:"track"},[i]),h("span",{cls:"v",text:(r.s>0?Math.round(r.s/maxP*100):0)+"%"})]))});return box}
+function result(){app.innerHTML="";window.scrollTo(0,0);
+ var AH=analyse(S.H.map(function(x){return (x||0)/100})),AL=analyse(Lnorm()),AD=analyse(S.L.map(function(x){return x>=50?1:0}));
+ var nH=S.H.filter(function(x){return x>=50}).length,nD=S.L.filter(function(x){return x>=50}).length,nM=S.L.filter(function(x){return x>=80}).length;var diffs=[];[3,14,25].forEach(function(ci,r){if(S.RH[r]!==undefined)diffs.push(Math.abs(S.RH[r]-S.H[ci]));if(S.RL[r]!==undefined)diffs.push(Math.abs(S.RL[r]-S.L[ci]))});var cons=diffs.length?Math.round(sumv(diffs)/diffs.length):null;var mean=sumv(S.L)/36,sd=Math.sqrt(S.L.reduce(function(a,x){return a+Math.pow((x||0)-mean,2)},0)/36);var strongNeg=AL.rows.filter(function(r){return r.s<=-50}).map(function(r){return r.k});var lvl=cons===null?"中":(cons<=12?"高":(cons<=25?"中":"低"));if(sd<8)lvl="低";var qual=lvl+"｜前後平均差 "+cons+" 分"+(sd<8?"｜長期分數幾乎都一樣":"")+(strongNeg.length?"｜長期明顯反向："+strongNeg.join("、"):"");
+ var topH=AH.rows.slice(0,3).filter(function(r){return r.s>15}),topL=AL.rows.slice(0,3).filter(function(r){return r.s>15});
+ var mH=Math.max(1,AH.rows[0].s),mL=Math.max(1,AL.rows[0].s),cut=0.4*mL;
+ var gaps=T.map(function(t,i){var a=Math.max(0,AH.byI[i].s)/mH,b=Math.max(0,AL.byI[i].s)/mL;return{k:t.k,a:a,b:b,d:a-b}});
+ var heartOnly=gaps.filter(function(g){return g.d>=0.4&&g.a>=0.5&&topL.map(function(r){return r.k}).indexOf(g.k)<0}).sort(function(x,y){return y.d-x.d}).slice(0,2);
+ var longOnly=gaps.filter(function(g){return g.d<=-0.4&&g.b>=0.5&&topH.map(function(r){return r.k}).indexOf(g.k)<0}).sort(function(x,y){return x.d-y.d}).slice(0,2);
+ var topK=topL.map(function(r){return r.k});
+ var low=AL.rows.filter(function(r){return r.s<cut&&topK.indexOf(r.k)<0});
+ var veto=(nD>=9&&nD<=27)?AD.rows.filter(function(r){return r.yn===0&&r.yp>=0.5}).slice(0,2):[];
+ var LVf=function(v){return v<50?"不想再約":(v<80?"想交往":"想結婚")};
+ S.R={nH:nH,nD:nD,nM:nM,topH:topH.map(function(r){return r.k}).join("、"),topL:topK.join("、"),
+  gap:heartOnly.map(function(g){return"心動>長期："+g.k}).concat(longOnly.map(function(g){return"長期>心動："+g.k})).join("；"),
+  dealTest:Object.keys(S.dt).map(function(d){return d+"："+S.dt[d]+"（"+LVf(S.dt[d])+"）"}).join("、"),cons:cons,qual:qual,
+  proxy:S.proxy?(S.proxy==="A"?"選A（父母離婚、界線清楚）":"選B（父母沒離婚、家人干涉）"):"",
+  sH:AH.byI.map(function(r){return r.s}),sL:AL.byI.map(function(r){return r.s})};
+ var tabBox=h("div",{});var tabs=h("div",{cls:"chips"});
+ function show(which){tabBox.innerHTML="";tabBox.appendChild(bars(which?AH:AL));[].forEach.call(tabs.children,function(c,k){c.setAttribute("aria-pressed",k===which?"true":"false")})}
+ ["長期（交往到結婚）","心動（第一眼）"].forEach(function(l,k){tabs.appendChild(h("button",{cls:"chip",type:"button",text:l,onclick:function(){show(k)}}))});show(0);
+ var gapList=h("ul",{cls:"notes"});
+ heartOnly.forEach(function(g){gapList.appendChild(h("li",{text:"「"+g.k+"」很影響你第一眼的感覺，但對你想不想長期走下去，影響小很多。"}))});
+ longOnly.forEach(function(g){gapList.appendChild(h("li",{text:"「"+g.k+"」第一眼你不太看，但它很影響你想不想長期走下去。"}))});
+ if(!gapList.children.length)gapList.appendChild(h("li",{text:"你第一眼在意的，跟長期在意的差不多。"}));
+ var notes=h("ul",{cls:"notes"});
+ S.picks.forEach(function(p){var r=AL.rows.filter(function(x){return x.k===p})[0];if(r&&r.s<cut){var hr=AH.rows.filter(function(x){return x.k===p})[0];notes.appendChild(h("li",{text:"你說在意「"+p+"」，但在這次的卡片中，它對你長期選擇的影響不到最在意那項（"+AL.rows[0].k+"）的一半"+(hr&&hr.s>=0.5*mH?"，主要影響的是你第一眼的感覺":"")+"。你覺得是為什麼？"}))}});
+ topL.forEach(function(r){if(r.s>=30&&S.picks.indexOf(r.k)<0)notes.appendChild(h("li",{text:"你沒有選「"+r.k+"」，但在這次的卡片中，它很影響你想不想長期走下去。你同意嗎？"}))});
+ if(!notes.children.length)notes.appendChild(h("li",{text:"你自己說在意的條件，跟卡片裡的選擇大致一致。"}));
+ var warn=null;if(nD<=5||nD>=31)warn=h("p",{cls:"hint",text:"你這次幾乎都選「"+(nD<=5?"不想再約":"想交往以上")+"」（36 位中 "+nD+" 位想交往以上），結果比較看不出差別，僅供參考。"});
+ var tips=h("ul",{cls:"notes"});topL.forEach(function(r){tips.appendChild(h("li",{text:r.k+"："+TIPS[r.i]}))});
+ var dealPanel=null;var tested=Object.keys(S.dt);
+ if(tested.length||S.proxy){var who=S.exTop.slice(0,4).join("、");var g0=tested.filter(function(d){return S.dt[d]<50}),g1=tested.filter(function(d){return S.dt[d]>=50&&S.dt[d]<80}),g2=tested.filter(function(d){return S.dt[d]>=80});
+  var untested=S.deal.filter(function(d){return d!=="父母的婚姻狀況"&&tested.indexOf(d)<0});
+  function grp(title,list,cls,desc){return list.length?h("div",{},[h("div",{cls:"q",text:title+"（"+list.length+"）"}),h("div",{cls:"tags"},list.map(function(d){return h("span",{cls:"tag "+cls,text:d})})),h("p",{cls:"hint",text:desc})]):null}
+  dealPanel=h("div",{cls:"panel"},[h("h2",{text:"你說難接受的，真的不行嗎？"}),
+   tested.length?h("p",{cls:"hint",text:"加碼題裡的人，都符合你在卡片中最在意的條件（"+who+"），只多了一點你說難接受的。"}):null,
+   grp("確認很難接受",g0,"r","條件再好，出現這點你還是不想再約。之後配對可以直接排除。"),
+   grp("交往可以，結婚不行",g1,"g","這點不影響你想不想認識，但會卡住你想不想走到結婚。"),
+   grp("遇到很符合的人時，可以考慮",g2,"t","對方符合你最在意的條件時，連結婚你都願意考慮。"),
+   untested.length?h("p",{cls:"hint",text:"沒有出題驗證："+untested.join("、")+"（加碼題最多 3 題）"}):null,
+   S.proxy?h("div",{},[h("div",{cls:"q",text:"父母的婚姻狀況：你在意的是什麼？"}),h("p",{cls:"sub",text:S.proxy==="A"?"你選了父母離婚、但家人界線清楚的人。在這題中，你在意的比較像是家人會不會干涉，而不是父母有沒有離婚。你同意嗎？":"你選了父母婚姻完整、但家人常干涉的人。在這題中，父母婚姻完整對你來說確實很重要。"})]):null])}
+ app.append.apply(app,[h("div",{cls:"brand",text:"你的擇偶條件"}),h("h1",{text:S.nick+"，在這次的卡片中，你長期最在意的是"}),
+  h("div",{cls:"tags"},topL.length?topL.map(function(r){return h("span",{cls:"tag r",text:r.k})}):[h("span",{cls:"tag g",text:"這次看不出明顯的偏好"})]),
+  h("p",{cls:"sub",text:"36 位中：心動 50 分以上 "+nH+" 位、長期 50 分以上（想交往） "+nD+" 位、80 分以上（想結婚） "+nM+" 位"}),h("p",{cls:"hint",text:"這次結果可信度："+lvl+(cons!==null?"（有 3 位重複出現，你前後打分平均差 "+cons+" 分）":"")+(lvl==="低"?"，結果僅供參考。":"")}),
+  warn,
+  h("div",{cls:"panel"},[h("h2",{text:"心動和長期，你在意的不一樣"}),
+   h("div",{cls:"vs"},[h("div",{},[h("div",{cls:"q",text:"第一眼心動"}),h("div",{cls:"tags"},topH.length?topH.map(function(r){return h("span",{cls:"tag r",text:r.k})}):[h("span",{cls:"tag g",text:"看不出"})])]),h("div",{},[h("div",{cls:"q",text:"長期走下去"}),h("div",{cls:"tags"},topL.length?topL.map(function(r){return h("span",{cls:"tag t",text:r.k})}):[h("span",{cls:"tag g",text:"看不出"})])])]),gapList]),
+  topL.length?h("div",{cls:"panel"},[h("h2",{text:"下次約會，可以這樣觀察"}),tips]):null,
+  h("div",{cls:"panel"},[h("h2",{text:"每個條件有多影響你的決定"}),tabs,h("p",{cls:"hint",text:"以最在意的條件為 100%，其他條件跟它相比有多影響你。0% 代表這次看不出影響。"}),tabBox]),
+  veto.length?h("div",{cls:"panel"},[h("h2",{text:"幾乎一票否決"}),h("div",{cls:"tags"},veto.map(function(r){return h("span",{cls:"tag r",text:T[r.i].n})})),h("p",{cls:"hint",text:"只要出現這點，你在這次的卡片中都選了「不想再約」。"})]):null,
+  h("div",{cls:"panel"},[h("h2",{text:"可以商量的"}),h("div",{cls:"tags"},low.length?low.map(function(r){return h("span",{cls:"tag g",text:r.k})}):[h("span",{cls:"tag g",text:"沒有，每一項都很影響你"})]),h("p",{cls:"hint",text:"對你長期選擇的影響，不到最在意那項的 40%。"})]),
+  dealPanel,
+  h("div",{cls:"panel"},[h("h2",{text:"值得想一想"}),notes]),
+  feedback()].filter(Boolean));
+ save("看完結果")}
+function feedback(){var buy=[],note=h("textarea",{id:"note",placeholder:"哪裡準、哪裡不像你，或任何想法（選填）"});
+ var send=h("button",{cls:"btn main",type:"button",text:"送出",disabled:"",onclick:submit});
+ function check(){send.disabled=!(S.fit&&S.post&&S.buy)}
+ function submit(){send.disabled=true;send.textContent="送出中…";S.note=note.value.trim();save("已送出回饋",done,function(){send.disabled=false;send.textContent="沒有送出，請再按一次"})}
+ function done(){app.innerHTML="";window.scrollTo(0,0);app.append(h("div",{cls:"done"},[h("h1",{text:"謝謝你！"}),h("p",{cls:"sub",text:"回答已送出。你的回饋會用來改下一版。"})]))}
+ return h("div",{cls:"panel"},[h("h2",{text:"最後 3 題，幫我們改進"}),
+  h("div",{cls:"q",text:"這份結果像你嗎？"}),scale(function(){return S.fit},function(v){S.fit=v;check()},"一點都不像","非常像"),
+  h("div",{cls:"q",text:"現在，你清楚自己想要什麼樣的伴侶嗎？"}),scale(function(){return S.post},function(v){S.post=v;check()},"完全不清楚","非常清楚"),
+  h("div",{cls:"q",text:"如果完整報告要 99 元，你會買嗎？"}),chips(["會","看情況","不會"],buy,1,function(){S.buy=buy[0]||"";check()}),
+  note,send])}
+intro();
+</script></body></html>
