@@ -167,8 +167,25 @@ function setup(){app.innerHTML="";window.scrollTo(0,0);var go=h("button",{cls:"b
  h("div",{cls:"panel"},[h("div",{cls:"q",text:"你覺得自己最在意什麼？"}),h("div",{cls:"hint",text:"最多選 3 個"}),chips(T.map(function(t){return t.k}),S.picks,3,check)]),
  h("div",{cls:"panel"},[h("div",{cls:"q",text:"有沒有你比較難接受的條件？（可跳過）"}),h("div",{cls:"hint",text:"可以全選，不限 3 個。做完卡片後，會挑你最先選的 3 個再確認一次。"}),chips(Object.keys(DEAL),S.deal,10)]),
  h("div",{cls:"panel"},[h("div",{cls:"q",text:"你現在清楚自己想要什麼樣的伴侶嗎？"}),scale(function(){return S.pre},function(v){S.pre=v;check()},"完全不清楚","非常清楚")]),go)}
-function start(){if(S.marry==="還不確定"){T[11].p="對未來願意跟你一起慢慢想";T[11].n="對未來完全沒有想法"}else if(S.marry==="不想"){T[11].p="跟你一樣不急著結婚、生小孩";T[11].n="很想快點結婚、生小孩"}S.t0=Date.now();save("開始作答");quiz()}
+function start(){if(S.marry==="還不確定"){T[11].p="對未來願意跟你一起慢慢想";T[11].n="對未來完全沒有想法"}else if(S.marry==="不想"){T[11].p="跟你一樣不急著結婚、生小孩";T[11].n="很想快點結婚、生小孩"}if(S.marry!=="想")T2[11]={p:T[11].p,n:T[11].n};S.t0=Date.now();save("開始作答");quiz()}
 function optRow(cls,labels,cur,onpick){var box=h("div",{cls:cls});labels.forEach(function(l,j){box.appendChild(h("button",{cls:"opt"+(l.indexOf("有感覺")>=0?" heart":""),type:"button","aria-pressed":cur===j?"true":"false",text:l,onclick:function(){[].forEach.call(box.children,function(c,k){c.setAttribute("aria-pressed",k===j?"true":"false")});onpick(j)}}))});return box}
+var T2=[
+ {p:"長相很對你的胃口",n:"長相不太吸引你"},
+ {p:"跟對方聊天很自在，話題接得上",n:"聊天常常冷場"},
+ {p:"很少亂發脾氣",n:"心情一不好就容易發脾氣"},
+ {p:"有摩擦時願意坐下來講開",n:"一吵架就不讀不回"},
+ {p:"想聯絡、想見面的節奏跟你很合",n:"想聯絡、想見面的節奏跟你對不上"},
+ {p:"會給你自己的時間和朋友圈",n:"常常查勤，想知道你每天在做什麼"},
+ {p:"三餐、家務、行程都能自己搞定",n:"生活很亂，常要別人幫忙收拾"},
+ {p:"有想做的事，也在一步步達成",n:"對工作和未來都沒什麼想法"},
+ {p:"對花錢的想法跟你差不多",n:"對花錢的想法跟你很不一樣"},
+ {p:"睡覺時間、愛不愛乾淨跟你差不多",n:"睡覺時間、愛不愛乾淨跟你差很多"},
+ {p:"跟家人感情好，但有自己的主見",n:"大小事都要問家人意見"},
+ {p:"想不想結婚、生小孩，跟你方向一樣",n:"想不想結婚、生小孩，跟你方向不同"}
+];
+var ALT=(function(){var cnt={};return CARDS.map(function(c){return c.map(function(x){var k=x[0]+"_"+x[1];cnt[k]=(cnt[k]||0)+1;return cnt[k]%2===0})})})();
+var ORD=CARDS.map(function(c){var o=c.map(function(_,j){return j});for(var j=o.length-1;j>0;j--){var r=Math.floor(Math.random()*(j+1)),t=o[j];o[j]=o[r];o[r]=t}return o});
+function txt(ci){return ORD[ci].map(function(j){var x=CARDS[ci][j],a=ALT[ci][j]?T2[x[0]]:T[x[0]];return x[1]?a.p:a.n})}
 var SEQ=[];(function(){for(var i=0;i<36;i++){SEQ.push({c:i});if(i===19)SEQ.push({c:3,r:0});if(i===29)SEQ.push({c:14,r:1});}SEQ.push({c:25,r:2})})();
 var NS=SEQ.length;S.RH=[];S.RL=[];
 function total(){return NS+(S.built?S.ex.length+(S.deal.indexOf("父母的婚姻狀況")>=0?1:0):0)}
@@ -187,9 +204,10 @@ function next(card,dir){if(card.dataset.done)return;card.dataset.done=1;card.cla
 function cardEl(num,lines,badLine){return h("div",{cls:"person"},[h("div",{cls:"who"},[h("div",{cls:"avatar",text:num}),h("b",{text:/^\d+$/.test(num)?"第 "+num+" 位":"加碼題 "+num.replace("★","")})]),h("ul",{cls:"traits"},lines.map(function(t){return h("li",{text:t})}).concat(badLine?[h("li",{cls:"bad",text:"但是："+badLine})]:[]))])}
 function quiz(){app.innerHTML="";window.scrollTo(0,0);
  if(S.i===NS&&!S.built)buildExtra();
+ if(S.i===Math.floor(NS/2)&&!S.midSeen){S.midSeen=true;app.append(topbar(),h("div",{cls:"panel gate"},[h("h2",{text:"已經過一半了！"}),h("p",{cls:"sub",text:"你的選擇已經開始透露你真正在意什麼。再 "+(NS-S.i)+" 位，結果會更準。"}),h("button",{cls:"btn main",type:"button",text:"繼續",onclick:quiz})]));return}
  if(S.i<NS){var st=SEQ[S.i],c=CARDS[st.c],rep=st.r!==undefined;
   var gH=function(){return rep?S.RH[st.r]:S.H[st.c]},gL=function(){return rep?S.RL[st.r]:S.L[st.c]};
-  var card=cardEl(String(S.i+1),c.map(function(x){return x[1]?T[x[0]].p:T[x[0]].n}));
+  var card=cardEl(String(S.i+1),txt(st.c));
   var go=h("button",{cls:"btn main",type:"button",text:"下一位",onclick:function(){next(card,(gL()||0)>=50)}});
   function chk(){go.disabled=!(gH()!==undefined&&gL()!==undefined)}
   app.append(topbar(),card,
