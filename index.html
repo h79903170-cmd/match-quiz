@@ -76,6 +76,9 @@ textarea{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1.5px s
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .vs .person{padding:14px 12px;gap:10px}.vs .traits li{font-size:14px;padding:8px 10px}
 .ask{margin-top:2px}
+.full{display:flex;flex-direction:column;gap:16px}.full[hidden]{display:none}
+.gate{border:1.5px solid var(--teal)!important}.gate h2{color:var(--teal)}
+.gate .btn.main{margin-top:6px}
 .sl{display:flex;flex-direction:column;gap:6px;background:var(--card);border-radius:16px;padding:14px 16px}
 .slh{display:flex;justify-content:space-between;align-items:baseline}.slh .q{font-weight:700;font-size:15px}
 .sv{font-size:22px;color:var(--rose);font-variant-numeric:tabular-nums;min-width:2.5em;text-align:right}
@@ -253,10 +256,10 @@ function result(){app.innerHTML="";window.scrollTo(0,0);
    grp("遇到很符合的人時，可以考慮",g2,"t","對方符合你最在意的條件時，連結婚你都願意考慮。"),
    untested.length?h("p",{cls:"hint",text:"沒有出題驗證："+untested.join("、")+"（加碼題最多 3 題）"}):null,
    S.proxy?h("div",{},[h("div",{cls:"q",text:"父母的婚姻狀況：你在意的是什麼？"}),h("p",{cls:"sub",text:S.proxy==="A"?"你選了父母離婚、但家人界線清楚的人。在這題中，你在意的比較像是家人會不會干涉，而不是父母有沒有離婚。你同意嗎？":"你選了父母婚姻完整、但家人常干涉的人。在這題中，父母婚姻完整對你來說確實很重要。"})]):null])}
- app.append.apply(app,[h("div",{cls:"brand",text:"你的擇偶條件"}),h("h1",{text:S.nick+"，在這次的卡片中，你長期最在意的是"}),
+ layout([h("div",{cls:"brand",text:"你的擇偶條件"}),h("h1",{text:S.nick+"，在這次的卡片中，你長期最在意的是"}),
   h("div",{cls:"tags"},topL.length?topL.map(function(r){return h("span",{cls:"tag r",text:r.k})}):[h("span",{cls:"tag g",text:"這次看不出明顯的偏好"})]),
   h("p",{cls:"sub",text:"36 位中：心動 50 分以上 "+nH+" 位、長期 50 分以上（想交往） "+nD+" 位、80 分以上（想結婚） "+nM+" 位"}),h("p",{cls:"hint",text:"這次結果可信度："+lvl+(cons!==null?"（有 3 位重複出現，你前後打分平均差 "+cons+" 分）":"")+(lvl==="低"?"，結果僅供參考。":"")}),
-  warn,
+  warn,"__SPLIT__",
   h("div",{cls:"panel"},[h("h2",{text:"心動和長期，你在意的不一樣"}),
    h("div",{cls:"vs"},[h("div",{},[h("div",{cls:"q",text:"第一眼心動"}),h("div",{cls:"tags"},topH.length?topH.map(function(r){return h("span",{cls:"tag r",text:r.k})}):[h("span",{cls:"tag g",text:"看不出"})])]),h("div",{},[h("div",{cls:"q",text:"長期走下去"}),h("div",{cls:"tags"},topL.length?topL.map(function(r){return h("span",{cls:"tag t",text:r.k})}):[h("span",{cls:"tag g",text:"看不出"})])])]),gapList]),
   topL.length?h("div",{cls:"panel"},[h("h2",{text:"下次約會，可以這樣觀察"}),tips]):null,
@@ -265,17 +268,29 @@ function result(){app.innerHTML="";window.scrollTo(0,0);
   h("div",{cls:"panel"},[h("h2",{text:"可以商量的"}),h("div",{cls:"tags"},low.length?low.map(function(r){return h("span",{cls:"tag g",text:r.k})}):[h("span",{cls:"tag g",text:"沒有，每一項都很影響你"})]),h("p",{cls:"hint",text:"對你長期選擇的影響，不到最在意那項的 40%。"})]),
   dealPanel,
   h("div",{cls:"panel"},[h("h2",{text:"值得想一想"}),notes]),
-  feedback()].filter(Boolean));
+  noteBox()].filter(Boolean));
  save("看完結果")}
-function feedback(){var buy=[],note=h("textarea",{id:"note",placeholder:"哪裡準、哪裡不像你，或任何想法（選填）"});
- var send=h("button",{cls:"btn main",type:"button",text:"送出",disabled:"",onclick:submit});
- function check(){send.disabled=!(S.fit&&S.post&&S.buy)}
- function submit(){send.disabled=true;send.textContent="送出中…";S.note=note.value.trim();save("已送出回饋",done,function(){send.disabled=false;send.textContent="沒有送出，請再按一次"})}
- function done(){app.innerHTML="";window.scrollTo(0,0);app.append(h("div",{cls:"done"},[h("h1",{text:"謝謝你！"}),h("p",{cls:"sub",text:"回答已送出。你的回饋會用來改下一版。"})]))}
- return h("div",{cls:"panel"},[h("h2",{text:"最後 3 題，幫我們改進"}),
-  h("div",{cls:"q",text:"這份結果像你嗎？"}),scale(function(){return S.fit},function(v){S.fit=v;check()},"一點都不像","非常像"),
+var saveT=null,dirty=false;
+function stageNow(){return (S.fit&&S.post&&S.buy)?"已送出回饋":"看完結果"}
+function queueSave(d){dirty=true;clearTimeout(saveT);saveT=setTimeout(flush,d===undefined?1500:d)}
+function flush(){clearTimeout(saveT);if(!dirty)return;dirty=false;save(stageNow())}
+function beacon(){if(!dirty||!S.R)return;dirty=false;clearTimeout(saveT);if(navigator.sendBeacon&&!(window.google&&google.script&&google.script.run)){try{navigator.sendBeacon(API,new Blob([JSON.stringify(payload(stageNow()))],{type:"text/plain;charset=utf-8"}));return}catch(e){}}save(stageNow())}
+window.addEventListener("pagehide",beacon);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")beacon()});
+function layout(items){var i=items.indexOf("__SPLIT__"),top=items.slice(0,i),rest=items.slice(i+1);var full=h("div",{cls:"full"},rest);if(!S.unlocked)full.hidden=true;app.append.apply(app,top.concat([gate(full),full].filter(Boolean)))}
+function gate(full){if(S.unlocked)return null;var buy=S.buy?[S.buy]:[];
+ var go=h("button",{cls:"btn main",type:"button",text:"看完整報告",onclick:function(){if(go.disabled)return;S.unlocked=true;full.hidden=false;box.remove();queueSave(0);full.scrollIntoView({behavior:"smooth",block:"start"})}});
+ function ok(){return !!(S.fit&&S.post&&S.buy)}
+ function check(){go.disabled=!ok();queueSave()}
+ go.disabled=!ok();
+ var box=h("div",{cls:"panel gate"},[h("h2",{text:"回答 3 題，看完整報告"}),h("p",{cls:"hint",text:"完整報告有：心動和長期的差別、下次約會可以觀察什麼、每個條件影響你多少。"}),
+  h("div",{cls:"q",text:"上面這個結果，像你嗎？"}),scale(function(){return S.fit},function(v){S.fit=v;check()},"一點都不像","非常像"),
   h("div",{cls:"q",text:"現在，你清楚自己想要什麼樣的伴侶嗎？"}),scale(function(){return S.post},function(v){S.post=v;check()},"完全不清楚","非常清楚"),
-  h("div",{cls:"q",text:"如果完整報告要 99 元，你會買嗎？"}),chips(["會","看情況","不會"],buy,1,function(){S.buy=buy[0]||"";check()}),
-  note,send])}
+  h("div",{cls:"q",text:"如果完整報告要 99 元，你會買嗎？"}),chips(["會","看情況","不會"],buy,1,function(){S.buy=buy[0]||"";check()}),go]);
+ return box}
+function noteBox(){var note=h("textarea",{id:"note",placeholder:"哪裡準、哪裡不像你，或任何想法"});note.value=S.note||"";var msg=h("p",{cls:"hint",text:"打完會自動儲存。"});
+ note.addEventListener("input",function(){S.note=note.value.trim();queueSave(3000)});
+ note.addEventListener("blur",function(){S.note=note.value.trim();flush()});
+ var send=h("button",{cls:"btn main",type:"button",text:"送出建議",onclick:function(){S.note=note.value.trim();dirty=true;flush();msg.textContent="謝謝你！已收到。"}});
+ return h("div",{cls:"panel"},[h("h2",{text:"最後，有什麼想說的嗎？（選填）"}),note,send,msg])}
 intro();
 </script></body></html>
